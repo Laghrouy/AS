@@ -1,0 +1,701 @@
+Terminals unused in grammar
+
+    INTERO
+    COLON
+
+
+Grammar
+
+    0 $accept: Source $end
+
+    1 Source: ListeInstrOpt
+
+    2 ListeInstrOpt: ListeInstr
+    3              | ε
+
+    4 ListeInstr: ListeInstr Instr
+    5           | Instr
+
+    6 Instr: Expression SEMICOLON
+
+    7 Expression: Expression PLUS Expression
+    8           | Expression MINUS Expression
+    9           | Expression MULT Expression
+   10           | Expression DIV Expression
+   11           | Expression MODULO Expression
+   12           | Expression EXPON Expression
+   13           | VAR ASSIGN Expression
+   14           | MINUS Expression
+   15           | PLUS Expression
+   16           | LB Expression RB
+   17           | FLOTTANT
+   18           | VAR
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    FLOTTANT <fval> (258) 17
+    VAR <sval> (259) 13 18
+    PLUS (260) 7 15
+    MINUS (261) 8 14
+    MULT (262) 9
+    DIV (263) 10
+    EXPON (264) 12
+    SEMICOLON (265) 6
+    LB (266) 16
+    RB (267) 16
+    MODULO (268) 11
+    ASSIGN (269) 13
+    INTERO (270)
+    COLON (271)
+    UPLUS (272)
+    UMINUS (273)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (19)
+        on left: 0
+    Source (20)
+        on left: 1
+        on right: 0
+    ListeInstrOpt (21)
+        on left: 2 3
+        on right: 1
+    ListeInstr (22)
+        on left: 4 5
+        on right: 2 4
+    Instr (23)
+        on left: 6
+        on right: 4 5
+    Expression <fval> (24)
+        on left: 7 8 9 10 11 12 13 14 15 16 17 18
+        on right: 6 7 8 9 10 11 12 13 14 15 16
+
+
+State 0
+
+    0 $accept: • Source $end
+    1 Source: • ListeInstrOpt
+    2 ListeInstrOpt: • ListeInstr
+    3              | ε •  [$end]
+    4 ListeInstr: • ListeInstr Instr
+    5           | • Instr
+    6 Instr: • Expression SEMICOLON
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    $default  reduce using rule 3 (ListeInstrOpt)
+
+    Source         go to state 6
+    ListeInstrOpt  go to state 7
+    ListeInstr     go to state 8
+    Instr          go to state 9
+    Expression     go to state 10
+
+
+State 1
+
+   17 Expression: FLOTTANT •
+
+    $default  reduce using rule 17 (Expression)
+
+
+State 2
+
+   13 Expression: VAR • ASSIGN Expression
+   18           | VAR •  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB, MODULO]
+
+    ASSIGN  shift, and go to state 11
+
+    $default  reduce using rule 18 (Expression)
+
+
+State 3
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   15           | PLUS • Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 12
+
+
+State 4
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   14           | MINUS • Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 13
+
+
+State 5
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   16           | LB • Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 14
+
+
+State 6
+
+    0 $accept: Source • $end
+
+    $end  shift, and go to state 15
+
+
+State 7
+
+    1 Source: ListeInstrOpt •
+
+    $default  reduce using rule 1 (Source)
+
+
+State 8
+
+    2 ListeInstrOpt: ListeInstr •  [$end]
+    4 ListeInstr: ListeInstr • Instr
+    6 Instr: • Expression SEMICOLON
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    $default  reduce using rule 2 (ListeInstrOpt)
+
+    Instr       go to state 16
+    Expression  go to state 10
+
+
+State 9
+
+    5 ListeInstr: Instr •
+
+    $default  reduce using rule 5 (ListeInstr)
+
+
+State 10
+
+    6 Instr: Expression • SEMICOLON
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+
+    PLUS       shift, and go to state 17
+    MINUS      shift, and go to state 18
+    MULT       shift, and go to state 19
+    DIV        shift, and go to state 20
+    EXPON      shift, and go to state 21
+    SEMICOLON  shift, and go to state 22
+    MODULO     shift, and go to state 23
+
+
+State 11
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   13           | VAR ASSIGN • Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 24
+
+
+State 12
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+   15           | PLUS Expression •  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB, MODULO]
+
+    $default  reduce using rule 15 (Expression)
+
+    Conflict between rule 15 and token PLUS resolved as reduce (PLUS < UPLUS).
+    Conflict between rule 15 and token MINUS resolved as reduce (MINUS < UPLUS).
+    Conflict between rule 15 and token MULT resolved as reduce (MULT < UPLUS).
+    Conflict between rule 15 and token DIV resolved as reduce (DIV < UPLUS).
+    Conflict between rule 15 and token EXPON resolved as reduce (EXPON < UPLUS).
+    Conflict between rule 15 and token MODULO resolved as reduce (MODULO < UPLUS).
+
+
+State 13
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+   14           | MINUS Expression •  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB, MODULO]
+
+    $default  reduce using rule 14 (Expression)
+
+    Conflict between rule 14 and token PLUS resolved as reduce (PLUS < UMINUS).
+    Conflict between rule 14 and token MINUS resolved as reduce (MINUS < UMINUS).
+    Conflict between rule 14 and token MULT resolved as reduce (MULT < UMINUS).
+    Conflict between rule 14 and token DIV resolved as reduce (DIV < UMINUS).
+    Conflict between rule 14 and token EXPON resolved as reduce (EXPON < UMINUS).
+    Conflict between rule 14 and token MODULO resolved as reduce (MODULO < UMINUS).
+
+
+State 14
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+   16           | LB Expression • RB
+
+    PLUS    shift, and go to state 17
+    MINUS   shift, and go to state 18
+    MULT    shift, and go to state 19
+    DIV     shift, and go to state 20
+    EXPON   shift, and go to state 21
+    RB      shift, and go to state 25
+    MODULO  shift, and go to state 23
+
+
+State 15
+
+    0 $accept: Source $end •
+
+    $default  accept
+
+
+State 16
+
+    4 ListeInstr: ListeInstr Instr •
+
+    $default  reduce using rule 4 (ListeInstr)
+
+
+State 17
+
+    7 Expression: • Expression PLUS Expression
+    7           | Expression PLUS • Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 26
+
+
+State 18
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    8           | Expression MINUS • Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 27
+
+
+State 19
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+    9           | Expression MULT • Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 28
+
+
+State 20
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   10           | Expression DIV • Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 29
+
+
+State 21
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   12           | • Expression EXPON Expression
+   12           | Expression EXPON • Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 30
+
+
+State 22
+
+    6 Instr: Expression SEMICOLON •
+
+    $default  reduce using rule 6 (Instr)
+
+
+State 23
+
+    7 Expression: • Expression PLUS Expression
+    8           | • Expression MINUS Expression
+    9           | • Expression MULT Expression
+   10           | • Expression DIV Expression
+   11           | • Expression MODULO Expression
+   11           | Expression MODULO • Expression
+   12           | • Expression EXPON Expression
+   13           | • VAR ASSIGN Expression
+   14           | • MINUS Expression
+   15           | • PLUS Expression
+   16           | • LB Expression RB
+   17           | • FLOTTANT
+   18           | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression  go to state 31
+
+
+State 24
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+   13           | VAR ASSIGN Expression •  [SEMICOLON, RB]
+
+    PLUS    shift, and go to state 17
+    MINUS   shift, and go to state 18
+    MULT    shift, and go to state 19
+    DIV     shift, and go to state 20
+    EXPON   shift, and go to state 21
+    MODULO  shift, and go to state 23
+
+    $default  reduce using rule 13 (Expression)
+
+    Conflict between rule 13 and token PLUS resolved as shift (ASSIGN < PLUS).
+    Conflict between rule 13 and token MINUS resolved as shift (ASSIGN < MINUS).
+    Conflict between rule 13 and token MULT resolved as shift (ASSIGN < MULT).
+    Conflict between rule 13 and token DIV resolved as shift (ASSIGN < DIV).
+    Conflict between rule 13 and token EXPON resolved as shift (ASSIGN < EXPON).
+    Conflict between rule 13 and token MODULO resolved as shift (ASSIGN < MODULO).
+
+
+State 25
+
+   16 Expression: LB Expression RB •
+
+    $default  reduce using rule 16 (Expression)
+
+
+State 26
+
+    7 Expression: Expression • PLUS Expression
+    7           | Expression PLUS Expression •  [PLUS, MINUS, SEMICOLON, RB]
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+
+    MULT    shift, and go to state 19
+    DIV     shift, and go to state 20
+    EXPON   shift, and go to state 21
+    MODULO  shift, and go to state 23
+
+    $default  reduce using rule 7 (Expression)
+
+    Conflict between rule 7 and token PLUS resolved as reduce (%left PLUS).
+    Conflict between rule 7 and token MINUS resolved as reduce (%left MINUS).
+    Conflict between rule 7 and token MULT resolved as shift (PLUS < MULT).
+    Conflict between rule 7 and token DIV resolved as shift (PLUS < DIV).
+    Conflict between rule 7 and token EXPON resolved as shift (PLUS < EXPON).
+    Conflict between rule 7 and token MODULO resolved as shift (PLUS < MODULO).
+
+
+State 27
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    8           | Expression MINUS Expression •  [PLUS, MINUS, SEMICOLON, RB]
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+
+    MULT    shift, and go to state 19
+    DIV     shift, and go to state 20
+    EXPON   shift, and go to state 21
+    MODULO  shift, and go to state 23
+
+    $default  reduce using rule 8 (Expression)
+
+    Conflict between rule 8 and token PLUS resolved as reduce (%left PLUS).
+    Conflict between rule 8 and token MINUS resolved as reduce (%left MINUS).
+    Conflict between rule 8 and token MULT resolved as shift (MINUS < MULT).
+    Conflict between rule 8 and token DIV resolved as shift (MINUS < DIV).
+    Conflict between rule 8 and token EXPON resolved as shift (MINUS < EXPON).
+    Conflict between rule 8 and token MODULO resolved as shift (MINUS < MODULO).
+
+
+State 28
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+    9           | Expression MULT Expression •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+
+    EXPON  shift, and go to state 21
+
+    $default  reduce using rule 9 (Expression)
+
+    Conflict between rule 9 and token PLUS resolved as reduce (PLUS < MULT).
+    Conflict between rule 9 and token MINUS resolved as reduce (MINUS < MULT).
+    Conflict between rule 9 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 9 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 9 and token EXPON resolved as shift (MULT < EXPON).
+    Conflict between rule 9 and token MODULO resolved as reduce (%left MODULO).
+
+
+State 29
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   10           | Expression DIV Expression •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+
+    EXPON  shift, and go to state 21
+
+    $default  reduce using rule 10 (Expression)
+
+    Conflict between rule 10 and token PLUS resolved as reduce (PLUS < DIV).
+    Conflict between rule 10 and token MINUS resolved as reduce (MINUS < DIV).
+    Conflict between rule 10 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 10 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 10 and token EXPON resolved as shift (DIV < EXPON).
+    Conflict between rule 10 and token MODULO resolved as reduce (%left MODULO).
+
+
+State 30
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   12           | Expression • EXPON Expression
+   12           | Expression EXPON Expression •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+
+    EXPON  shift, and go to state 21
+
+    $default  reduce using rule 12 (Expression)
+
+    Conflict between rule 12 and token PLUS resolved as reduce (PLUS < EXPON).
+    Conflict between rule 12 and token MINUS resolved as reduce (MINUS < EXPON).
+    Conflict between rule 12 and token MULT resolved as reduce (MULT < EXPON).
+    Conflict between rule 12 and token DIV resolved as reduce (DIV < EXPON).
+    Conflict between rule 12 and token EXPON resolved as shift (%right EXPON).
+    Conflict between rule 12 and token MODULO resolved as reduce (MODULO < EXPON).
+
+
+State 31
+
+    7 Expression: Expression • PLUS Expression
+    8           | Expression • MINUS Expression
+    9           | Expression • MULT Expression
+   10           | Expression • DIV Expression
+   11           | Expression • MODULO Expression
+   11           | Expression MODULO Expression •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   12           | Expression • EXPON Expression
+
+    EXPON  shift, and go to state 21
+
+    $default  reduce using rule 11 (Expression)
+
+    Conflict between rule 11 and token PLUS resolved as reduce (PLUS < MODULO).
+    Conflict between rule 11 and token MINUS resolved as reduce (MINUS < MODULO).
+    Conflict between rule 11 and token MULT resolved as reduce (%left MULT).
+    Conflict between rule 11 and token DIV resolved as reduce (%left DIV).
+    Conflict between rule 11 and token EXPON resolved as shift (MODULO < EXPON).
+    Conflict between rule 11 and token MODULO resolved as reduce (%left MODULO).

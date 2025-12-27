@@ -1,0 +1,683 @@
+Terminals unused in grammar
+
+    INTERO
+    COLON
+
+
+Grammar
+
+    0 $accept: Source $end
+
+    1 Source: ListeInstrOpt
+
+    2 ListeInstrOpt: ListeInstr
+    3              | ε
+
+    4 ListeInstr: ListeInstr Instr
+    5           | Instr
+
+    6 Instr: Expression SEMICOLON
+
+    7 Expression: Assignation
+
+    8 Assignation: VAR ASSIGN Assignation
+    9            | ExprAdd
+
+   10 ExprAdd: ExprAdd PLUS ExprMul
+   11        | ExprAdd MINUS ExprMul
+   12        | ExprMul
+
+   13 ExprMul: ExprMul MULT ExprPow
+   14        | ExprMul DIV ExprPow
+   15        | ExprMul MODULO ExprPow
+   16        | ExprPow
+
+   17 ExprPow: ExprPow EXPON ExprUnaire
+   18        | ExprUnaire
+
+   19 ExprUnaire: MINUS ExprUnaire
+   20           | PLUS ExprUnaire
+   21           | Primaire
+
+   22 Primaire: LB Expression RB
+   23         | FLOTTANT
+   24         | VAR
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    FLOTTANT <fval> (258) 23
+    VAR <sval> (259) 8 24
+    PLUS (260) 10 20
+    MINUS (261) 11 19
+    MULT (262) 13
+    DIV (263) 14
+    EXPON (264) 17
+    SEMICOLON (265) 6
+    LB (266) 22
+    RB (267) 22
+    MODULO (268) 15
+    ASSIGN (269) 8
+    INTERO (270)
+    COLON (271)
+    UPLUS (272)
+    UMINUS (273)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (19)
+        on left: 0
+    Source (20)
+        on left: 1
+        on right: 0
+    ListeInstrOpt (21)
+        on left: 2 3
+        on right: 1
+    ListeInstr (22)
+        on left: 4 5
+        on right: 2 4
+    Instr (23)
+        on left: 6
+        on right: 4 5
+    Expression <fval> (24)
+        on left: 7
+        on right: 6 22
+    Assignation <fval> (25)
+        on left: 8 9
+        on right: 7 8
+    ExprAdd <fval> (26)
+        on left: 10 11 12
+        on right: 9 10 11
+    ExprMul <fval> (27)
+        on left: 13 14 15 16
+        on right: 10 11 12 13 14 15
+    ExprPow <fval> (28)
+        on left: 17 18
+        on right: 13 14 15 16 17
+    ExprUnaire <fval> (29)
+        on left: 19 20 21
+        on right: 17 18 19 20
+    Primaire <fval> (30)
+        on left: 22 23 24
+        on right: 21
+
+
+State 0
+
+    0 $accept: • Source $end
+    1 Source: • ListeInstrOpt
+    2 ListeInstrOpt: • ListeInstr
+    3              | ε •  [$end]
+    4 ListeInstr: • ListeInstr Instr
+    5           | • Instr
+    6 Instr: • Expression SEMICOLON
+    7 Expression: • Assignation
+    8 Assignation: • VAR ASSIGN Assignation
+    9            | • ExprAdd
+   10 ExprAdd: • ExprAdd PLUS ExprMul
+   11        | • ExprAdd MINUS ExprMul
+   12        | • ExprMul
+   13 ExprMul: • ExprMul MULT ExprPow
+   14        | • ExprMul DIV ExprPow
+   15        | • ExprMul MODULO ExprPow
+   16        | • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    $default  reduce using rule 3 (ListeInstrOpt)
+
+    Source         go to state 6
+    ListeInstrOpt  go to state 7
+    ListeInstr     go to state 8
+    Instr          go to state 9
+    Expression     go to state 10
+    Assignation    go to state 11
+    ExprAdd        go to state 12
+    ExprMul        go to state 13
+    ExprPow        go to state 14
+    ExprUnaire     go to state 15
+    Primaire       go to state 16
+
+
+State 1
+
+   23 Primaire: FLOTTANT •
+
+    $default  reduce using rule 23 (Primaire)
+
+
+State 2
+
+    8 Assignation: VAR • ASSIGN Assignation
+   24 Primaire: VAR •  [PLUS, MINUS, MULT, DIV, EXPON, SEMICOLON, RB, MODULO]
+
+    ASSIGN  shift, and go to state 17
+
+    $default  reduce using rule 24 (Primaire)
+
+
+State 3
+
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   20           | PLUS • ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprUnaire  go to state 19
+    Primaire    go to state 16
+
+
+State 4
+
+   19 ExprUnaire: • MINUS ExprUnaire
+   19           | MINUS • ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprUnaire  go to state 20
+    Primaire    go to state 16
+
+
+State 5
+
+    7 Expression: • Assignation
+    8 Assignation: • VAR ASSIGN Assignation
+    9            | • ExprAdd
+   10 ExprAdd: • ExprAdd PLUS ExprMul
+   11        | • ExprAdd MINUS ExprMul
+   12        | • ExprMul
+   13 ExprMul: • ExprMul MULT ExprPow
+   14        | • ExprMul DIV ExprPow
+   15        | • ExprMul MODULO ExprPow
+   16        | • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   22         | LB • Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Expression   go to state 21
+    Assignation  go to state 11
+    ExprAdd      go to state 12
+    ExprMul      go to state 13
+    ExprPow      go to state 14
+    ExprUnaire   go to state 15
+    Primaire     go to state 16
+
+
+State 6
+
+    0 $accept: Source • $end
+
+    $end  shift, and go to state 22
+
+
+State 7
+
+    1 Source: ListeInstrOpt •
+
+    $default  reduce using rule 1 (Source)
+
+
+State 8
+
+    2 ListeInstrOpt: ListeInstr •  [$end]
+    4 ListeInstr: ListeInstr • Instr
+    6 Instr: • Expression SEMICOLON
+    7 Expression: • Assignation
+    8 Assignation: • VAR ASSIGN Assignation
+    9            | • ExprAdd
+   10 ExprAdd: • ExprAdd PLUS ExprMul
+   11        | • ExprAdd MINUS ExprMul
+   12        | • ExprMul
+   13 ExprMul: • ExprMul MULT ExprPow
+   14        | • ExprMul DIV ExprPow
+   15        | • ExprMul MODULO ExprPow
+   16        | • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    $default  reduce using rule 2 (ListeInstrOpt)
+
+    Instr        go to state 23
+    Expression   go to state 10
+    Assignation  go to state 11
+    ExprAdd      go to state 12
+    ExprMul      go to state 13
+    ExprPow      go to state 14
+    ExprUnaire   go to state 15
+    Primaire     go to state 16
+
+
+State 9
+
+    5 ListeInstr: Instr •
+
+    $default  reduce using rule 5 (ListeInstr)
+
+
+State 10
+
+    6 Instr: Expression • SEMICOLON
+
+    SEMICOLON  shift, and go to state 24
+
+
+State 11
+
+    7 Expression: Assignation •
+
+    $default  reduce using rule 7 (Expression)
+
+
+State 12
+
+    9 Assignation: ExprAdd •  [SEMICOLON, RB]
+   10 ExprAdd: ExprAdd • PLUS ExprMul
+   11        | ExprAdd • MINUS ExprMul
+
+    PLUS   shift, and go to state 25
+    MINUS  shift, and go to state 26
+
+    $default  reduce using rule 9 (Assignation)
+
+
+State 13
+
+   12 ExprAdd: ExprMul •  [PLUS, MINUS, SEMICOLON, RB]
+   13 ExprMul: ExprMul • MULT ExprPow
+   14        | ExprMul • DIV ExprPow
+   15        | ExprMul • MODULO ExprPow
+
+    MULT    shift, and go to state 27
+    DIV     shift, and go to state 28
+    MODULO  shift, and go to state 29
+
+    $default  reduce using rule 12 (ExprAdd)
+
+
+State 14
+
+   16 ExprMul: ExprPow •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   17 ExprPow: ExprPow • EXPON ExprUnaire
+
+    EXPON  shift, and go to state 30
+
+    $default  reduce using rule 16 (ExprMul)
+
+
+State 15
+
+   18 ExprPow: ExprUnaire •
+
+    $default  reduce using rule 18 (ExprPow)
+
+
+State 16
+
+   21 ExprUnaire: Primaire •
+
+    $default  reduce using rule 21 (ExprUnaire)
+
+
+State 17
+
+    8 Assignation: • VAR ASSIGN Assignation
+    8            | VAR ASSIGN • Assignation
+    9            | • ExprAdd
+   10 ExprAdd: • ExprAdd PLUS ExprMul
+   11        | • ExprAdd MINUS ExprMul
+   12        | • ExprMul
+   13 ExprMul: • ExprMul MULT ExprPow
+   14        | • ExprMul DIV ExprPow
+   15        | • ExprMul MODULO ExprPow
+   16        | • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 2
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    Assignation  go to state 31
+    ExprAdd      go to state 12
+    ExprMul      go to state 13
+    ExprPow      go to state 14
+    ExprUnaire   go to state 15
+    Primaire     go to state 16
+
+
+State 18
+
+   24 Primaire: VAR •
+
+    $default  reduce using rule 24 (Primaire)
+
+
+State 19
+
+   20 ExprUnaire: PLUS ExprUnaire •
+
+    $default  reduce using rule 20 (ExprUnaire)
+
+
+State 20
+
+   19 ExprUnaire: MINUS ExprUnaire •
+
+    $default  reduce using rule 19 (ExprUnaire)
+
+
+State 21
+
+   22 Primaire: LB Expression • RB
+
+    RB  shift, and go to state 32
+
+
+State 22
+
+    0 $accept: Source $end •
+
+    $default  accept
+
+
+State 23
+
+    4 ListeInstr: ListeInstr Instr •
+
+    $default  reduce using rule 4 (ListeInstr)
+
+
+State 24
+
+    6 Instr: Expression SEMICOLON •
+
+    $default  reduce using rule 6 (Instr)
+
+
+State 25
+
+   10 ExprAdd: ExprAdd PLUS • ExprMul
+   13 ExprMul: • ExprMul MULT ExprPow
+   14        | • ExprMul DIV ExprPow
+   15        | • ExprMul MODULO ExprPow
+   16        | • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprMul     go to state 33
+    ExprPow     go to state 14
+    ExprUnaire  go to state 15
+    Primaire    go to state 16
+
+
+State 26
+
+   11 ExprAdd: ExprAdd MINUS • ExprMul
+   13 ExprMul: • ExprMul MULT ExprPow
+   14        | • ExprMul DIV ExprPow
+   15        | • ExprMul MODULO ExprPow
+   16        | • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprMul     go to state 34
+    ExprPow     go to state 14
+    ExprUnaire  go to state 15
+    Primaire    go to state 16
+
+
+State 27
+
+   13 ExprMul: ExprMul MULT • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprPow     go to state 35
+    ExprUnaire  go to state 15
+    Primaire    go to state 16
+
+
+State 28
+
+   14 ExprMul: ExprMul DIV • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprPow     go to state 36
+    ExprUnaire  go to state 15
+    Primaire    go to state 16
+
+
+State 29
+
+   15 ExprMul: ExprMul MODULO • ExprPow
+   17 ExprPow: • ExprPow EXPON ExprUnaire
+   18        | • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprPow     go to state 37
+    ExprUnaire  go to state 15
+    Primaire    go to state 16
+
+
+State 30
+
+   17 ExprPow: ExprPow EXPON • ExprUnaire
+   19 ExprUnaire: • MINUS ExprUnaire
+   20           | • PLUS ExprUnaire
+   21           | • Primaire
+   22 Primaire: • LB Expression RB
+   23         | • FLOTTANT
+   24         | • VAR
+
+    FLOTTANT  shift, and go to state 1
+    VAR       shift, and go to state 18
+    PLUS      shift, and go to state 3
+    MINUS     shift, and go to state 4
+    LB        shift, and go to state 5
+
+    ExprUnaire  go to state 38
+    Primaire    go to state 16
+
+
+State 31
+
+    8 Assignation: VAR ASSIGN Assignation •
+
+    $default  reduce using rule 8 (Assignation)
+
+
+State 32
+
+   22 Primaire: LB Expression RB •
+
+    $default  reduce using rule 22 (Primaire)
+
+
+State 33
+
+   10 ExprAdd: ExprAdd PLUS ExprMul •  [PLUS, MINUS, SEMICOLON, RB]
+   13 ExprMul: ExprMul • MULT ExprPow
+   14        | ExprMul • DIV ExprPow
+   15        | ExprMul • MODULO ExprPow
+
+    MULT    shift, and go to state 27
+    DIV     shift, and go to state 28
+    MODULO  shift, and go to state 29
+
+    $default  reduce using rule 10 (ExprAdd)
+
+
+State 34
+
+   11 ExprAdd: ExprAdd MINUS ExprMul •  [PLUS, MINUS, SEMICOLON, RB]
+   13 ExprMul: ExprMul • MULT ExprPow
+   14        | ExprMul • DIV ExprPow
+   15        | ExprMul • MODULO ExprPow
+
+    MULT    shift, and go to state 27
+    DIV     shift, and go to state 28
+    MODULO  shift, and go to state 29
+
+    $default  reduce using rule 11 (ExprAdd)
+
+
+State 35
+
+   13 ExprMul: ExprMul MULT ExprPow •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   17 ExprPow: ExprPow • EXPON ExprUnaire
+
+    EXPON  shift, and go to state 30
+
+    $default  reduce using rule 13 (ExprMul)
+
+
+State 36
+
+   14 ExprMul: ExprMul DIV ExprPow •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   17 ExprPow: ExprPow • EXPON ExprUnaire
+
+    EXPON  shift, and go to state 30
+
+    $default  reduce using rule 14 (ExprMul)
+
+
+State 37
+
+   15 ExprMul: ExprMul MODULO ExprPow •  [PLUS, MINUS, MULT, DIV, SEMICOLON, RB, MODULO]
+   17 ExprPow: ExprPow • EXPON ExprUnaire
+
+    EXPON  shift, and go to state 30
+
+    $default  reduce using rule 15 (ExprMul)
+
+
+State 38
+
+   17 ExprPow: ExprPow EXPON ExprUnaire •
+
+    $default  reduce using rule 17 (ExprPow)
